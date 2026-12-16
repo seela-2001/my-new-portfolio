@@ -142,7 +142,7 @@ h1 span{display:block;font-style:italic;color:var(--violet);padding-left:.5em}
 .done{display:inline-block;font:500 .72rem var(--mono);background:var(--royal);color:var(--blush);padding:5px 12px;border-radius:999px;margin-bottom:18px;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:860px){.proj{grid-template-columns:1fr}.num{font-size:6rem}}
 
-/* experience */
+/* experience (class renamed from .role to .job so it no longer inherits the hero's mono/uppercase .role style) */
 .exp{background:var(--bg)}
 .egrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start;margin-top:50px}
 .stats{display:grid;gap:14px}
@@ -150,10 +150,10 @@ h1 span{display:block;font-style:italic;color:var(--violet);padding-left:.5em}
 .stat:nth-child(2){background:var(--royal);color:var(--blush);margin-left:clamp(0px,5vw,60px)}
 .stat strong{font:italic 400 clamp(3.6rem,8vw,6rem)/1 var(--serif);letter-spacing:-.04em}
 .stat span{font:500 .85rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
-.role h3{font-size:clamp(1.8rem,3.4vw,2.6rem)}
-.role .when{font:500 .8rem var(--mono);color:var(--violet);margin:12px 0 22px;text-transform:uppercase;letter-spacing:.08em}
-.role ul{padding:0;margin:0;list-style:none}.role li{padding:10px 0 10px 26px;position:relative;border-bottom:1px solid var(--line);color:var(--sub)}
-.role li::before{content:"✦";position:absolute;left:0;color:var(--violet);font-size:.8rem;top:14px}.role li b{color:var(--text)}
+.job h3{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.job .when{font:500 .8rem var(--mono);color:var(--violet);margin:12px 0 22px;text-transform:uppercase;letter-spacing:.08em}
+.job ul{padding:0;margin:0;list-style:none}.job li{padding:10px 0 10px 26px;position:relative;border-bottom:1px solid var(--line);color:var(--sub)}
+.job li::before{content:"✦";position:absolute;left:0;color:var(--violet);font-size:.8rem;top:14px}.job li b{color:var(--text)}
 @media(max-width:860px){.egrid{grid-template-columns:1fr}}
 
 /* education */
@@ -207,7 +207,7 @@ footer{background:var(--deep);color:rgba(248,241,223,.65);text-align:center;font
 <p class="lead rv">I build and automate cloud-native infrastructure on AWS, using Terraform, Kubernetes, Helm, and GitOps. I focus on reliable deployments, CI/CD automation, monitoring, and infrastructure security.</p>
 <div class="btns rv">
 <a class="btn p" href="#projects">View My Projects <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-<a class="btn g" href="Sohila Mustafa-DevOps Engineer.pdf">Download My CV</a>
+<a class="btn g" href="Sohila_Mustafa_DevOps_Engineer.pdf" download>Download My CV</a>
 </div>
 <div class="soc rv"><a href="https://github.com/seela-2001">GitHub ↗</a><a href="https://www.linkedin.com/in/sohila-mustafa/">LinkedIn ↗</a></div>
 </div>
@@ -241,7 +241,7 @@ footer{background:var(--deep);color:rgba(248,241,223,.65);text-align:center;font
 <section class="exp" id="experience"><div class="wrap">
 <div class="rv"><div class="eyebrow">04 · Experience</div><h2>Work history <em>from my CV.</em></h2></div>
 <div class="egrid">
-<article class="role rv"><h3>DevOps &amp; AI Automation Developer, <em>Scalvo.ai</em></h3>
+<article class="job rv"><h3>DevOps &amp; AI Automation Developer, <em>Scalvo.ai</em></h3>
 <div class="when">Mar 2025 – Jan 2026 · Remote</div>
 <ul><li>Containerized applications and automation workloads with Docker and deployed them on AWS.</li><li>Built and maintained CI/CD pipelines automating testing and builds on every commit.</li><li>Designed automation workflows with Python, n8n, Make and REST APIs.</li><li>Automated media-buying workflows: <b>90% less completion time</b> and <b>95% less manual effort</b>.</li></ul></article>
 <div class="stats rv"><div class="stat"><strong>90%</strong><span>less completion time</span></div><div class="stat"><strong>95%</strong><span>less manual effort</span></div></div>
