@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sohila Mustafa · Junior DevOps Engineer</title>
+<title>Sohila Mustafa · Junior DevOps / Cloud Engineer</title>
 <meta name="description" content="Junior DevOps Engineer building cloud-native platforms on AWS EKS with Terraform, Kubernetes, Helm, ArgoCD GitOps and GitHub Actions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,9 +200,9 @@ footer{background:var(--deep);color:rgba(248,241,223,.65);text-align:center;font
 <main>
 <section class="hero"><div class="wrap hgrid">
 <div>
-<div class="pill rv"><b></b>Open to Junior DevOps / Cloud roles</div>
+<div class="pill rv"><b></b>Open to Junior DevOps / Cloud Engineer roles</div>
 <h1 class="rv">Sohila <span>Mustafa</span></h1>
-<p class="role rv">Junior DevOps Engineer</p>
+<p class="role rv">Junior DevOps / Cloud Engineer</p>
 <p class="lead rv">I build and automate cloud-native infrastructure on AWS, using Terraform, Kubernetes, Helm, and GitOps. I focus on reliable deployments, CI/CD automation, monitoring, and infrastructure security.</p>
 <div class="btns rv">
 <a class="btn p" href="#projects">View My Projects <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
@@ -322,6 +322,7 @@ lk.onclick=()=>{lk.classList.remove('open');mb.setAttribute('aria-expanded',fals
 .kpis span{font-size:.85rem;color:var(--sub)}
 .yaml{margin:36px 0 0;background:#172B4D;color:#F8F1DF;border-radius:18px;padding:20px;font:400 .8rem/1.8 var(--mono);white-space:pre-wrap;min-height:15em}
 </style>
+
 <script>
 (()=>{
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -386,5 +387,36 @@ watch.observe(card);
 document.querySelectorAll('[data-n]').forEach(e=>watch.observe(e));
 })();
 </script>
+
+<!-- Color theme: paste right before </body>, AFTER the dynamic add-on -->
+<script>
+(()=>{
+const map={
+  '#172B4D':'#1E1E1E',   // navy  -> charcoal
+  '#202735':'#141414',   // ink   -> near black
+  '#F5E6A0':'#EBD9A7',   // butter -> yellow
+  '#F5E6A8':'#EBD9A7',
+  '#F8F1DF':'#F8F7F3',   // cream -> off white
+  'rgba(23,43,77,':'rgba(30,30,30,',
+  'rgba(32,39,53,':'rgba(30,30,30,',
+  'rgba(245,230,160,':'rgba(235,217,167,',
+  'rgba(248,241,223,':'rgba(250,249,244,'
+};
+document.querySelectorAll('style').forEach(s=>{
+  let css=s.textContent;
+  for(const [from,to] of Object.entries(map)) css=css.split(from).join(to).split(from.toLowerCase()).join(to);
+  s.textContent=css;
+});
+const extra=document.createElement('style');
+extra.textContent=`
+h1 span,h2 em{color:#77756D}
+.hero{background:radial-gradient(55% 65% at 15% 25%,rgba(235,217,167,.35),transparent 70%),var(--bg)}
+.edu{background:#F6EFDB}
+.cta{background:#EBD9A7;color:#1E1E1E!important}
+`;
+document.head.append(extra);
+})();
+</script>
+
 </body>
 </html>
