@@ -305,5 +305,86 @@ const mb=document.querySelector('.menu'),lk=document.getElementById('links');
 mb.onclick=()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 lk.onclick=()=>{lk.classList.remove('open');mb.setAttribute('aria-expanded',false)};
 </script>
+<!-- Dynamic add-on: paste this whole block right before </body> -->
+<style>
+.term{font:500 .9rem var(--mono);margin:0 0 18px;min-height:1.7em;color:var(--violet)}
+.term::after{content:"▍";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tag{position:absolute;z-index:4;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 .74rem var(--mono);box-shadow:0 12px 26px -12px rgba(23,43,77,.55);animation:float 5s ease-in-out infinite}
+.ticker{overflow:hidden;background:#172B4D;color:#F5E6A0;padding:16px 0}
+.ticker div{display:flex;width:max-content;animation:slide 30s linear infinite}
+.ticker:hover div{animation-play-state:paused}
+.ticker span{font:500 .9rem var(--mono);padding:0 26px;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:40px;text-align:center}
+.kpis>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 8px}
+.kpis strong{display:block;font:600 clamp(2rem,6vw,3.4rem) var(--serif);color:var(--violet)}
+.kpis span{font-size:.85rem;color:var(--sub)}
+.yaml{margin:36px 0 0;background:#172B4D;color:#F8F1DF;border-radius:18px;padding:20px;font:400 .8rem/1.8 var(--mono);white-space:pre-wrap;min-height:15em}
+</style>
+<script>
+(()=>{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html||'';return e};
+
+// 1) typing terminal line in the hero
+const term=el('p','term');
+document.querySelector('.hero .role').after(term);
+const cmds=['terraform apply -auto-approve','kubectl get pods -n production','helm upgrade --install app ./chart','argocd app sync thermo-dispatch','docker build -t app:latest .'];
+if(still) term.textContent='$ '+cmds[0];
+else{
+  let c=0,i=0,dir=1;
+  (function type(){
+    i+=dir;term.textContent='$ '+cmds[c].slice(0,i);
+    let wait=dir>0?65:28;
+    if(i===cmds[c].length){dir=-1;wait=1600}
+    else if(i===0){dir=1;c=(c+1)%cmds.length;wait=300}
+    setTimeout(type,wait);
+  })();
+}
+
+// 2) floating tool tags around the photo
+[['Terraform','right:0;top:16%'],['Kubernetes','right:2%;top:48%'],['ArgoCD','left:6%;top:36%']].forEach(([t,pos],i)=>{
+  const tag=el('span','tag',t);
+  tag.style.cssText=pos+';animation-delay:-'+i*1.6+'s';
+  document.querySelector('.stage').append(tag);
+});
+
+// 3) moving tools ticker under the hero
+const tools=['AWS EKS','Terraform','Kubernetes','Docker','Helm','ArgoCD','GitHub Actions','Ansible','Prometheus','Grafana','Loki','Linux'].map(t=>'<span>✦ '+t+'</span>').join('');
+const ticker=el('div','ticker','<div>'+tools+tools+'</div>');
+ticker.setAttribute('aria-hidden','true');
+document.querySelector('.hero').after(ticker);
+
+// 4) numbers that count up
+const kpis=el('div','wrap kpis',[['6','','featured projects'],['90','%','less completion time'],['95','%','less manual effort']].map(([n,s,l])=>'<div><strong data-n="'+n+'" data-s="'+s+'">'+n+s+'</strong><span>'+l+'</span></div>').join(''));
+ticker.after(kpis);
+document.querySelectorAll('.stat strong').forEach(s=>{s.dataset.n=parseInt(s.textContent);s.dataset.s='%'});
+
+// 5) "about-sohila.yaml" card that types itself
+const code='# about-sohila.yaml\nname: Sohila Mustafa\nrole: Junior DevOps / Cloud Engineer\nlocation: Cairo, Egypt\nstack:\n  - AWS EKS\n  - Terraform\n  - ArgoCD\nopenToWork: true';
+const card=el('pre','yaml');
+document.querySelector('.agrid>div').append(card);
+
+// start counting / typing only when visible
+const watch=new IntersectionObserver(es=>es.forEach(({isIntersecting,target})=>{
+  if(!isIntersecting)return;
+  watch.unobserve(target);
+  if(target===card){
+    if(still){card.textContent=code;return}
+    let i=0;const t=setInterval(()=>{card.textContent=code.slice(0,++i);if(i>=code.length)clearInterval(t)},30);
+  }else if(!still){
+    const {n,s}=target.dataset;let start;
+    requestAnimationFrame(function step(now){
+      start??=now;const p=Math.min((now-start)/1400,1);
+      target.textContent=Math.round(n*p)+s;
+      if(p<1)requestAnimationFrame(step);
+    });
+  }
+}),{threshold:.3});
+watch.observe(card);
+document.querySelectorAll('[data-n]').forEach(e=>watch.observe(e));
+})();
+</script>
 </body>
 </html>
