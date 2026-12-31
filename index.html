@@ -139,14 +139,35 @@ d:['Multi-AZ for availability, read replicas for read scale: two different probl
 p:'Practise who can do what, what can talk to what, and how data survives, on a frontend, backend and PostgreSQL setup.',
 f:[['Ingress','Entry point'],['Frontend','nginx'],['Backend','Test target for auth and network labs'],['PostgreSQL','StatefulSet with persistent volume']],
 d:['ServiceAccounts, Roles and ClusterRoles with bindings','Client certificate authentication for a separate user and KubeConfig','Secrets, Security Context, NetworkPolicies and storage'],x:[],r:'All labs completed.',u:'https://github.com/seela-2001/k8s-security-app'},
-{t:'Kubernetes monitoring',s:'Metrics, logs and alerting on a 4 GB, 2-vCPU cluster',g:'Prometheus,Grafana,Loki,Promtail,Alertmanager',
-p:'Know something is wrong with a Django REST API and its PostgreSQL database before a user says so, on a small cluster.',
-f:[['App','Django REST API and PostgreSQL'],['Prometheus','Scrapes metrics every 15 seconds'],['Loki','Stores logs, shipped by Promtail'],['Alertmanager','Sends incident and recovery emails to Gmail'],['Grafana','12-panel dashboard, kept as code']],
-d:['Prometheus Operator and the logging stack deployed as 3 Helm releases','Dashboard as code, so it can be versioned and recreated','5 alert rules: app down, 5xx, p95 latency, pod restarts, PostgreSQL'],x:[],r:'Fault injection at a 91% error rate triggered the alerts; incident and recovery emails were verified.',u:'https://github.com/seela-2001/monitoring-app'},
-{t:'Self-healing observability stack',s:'Monitoring and automated recovery on a Kind cluster',g:'Prometheus,Alertmanager,Grafana,Kind',
-p:'Detect failures early, and recover from them automatically.',
-f:[['Kind','Local cluster on Ubuntu'],['Prometheus','Collects metrics'],['Alertmanager','Routes alerts'],['Grafana','Dashboards']],
-d:['Built step by step on a local cluster'],x:[],r:'Completed.'}];
+// {t:'Self-healing observability stack',s:'Metrics, logs and alerting on a 4 GB, 2-vCPU cluster',g:'Prometheus,Grafana,Loki,Promtail,Alertmanager',
+// p:'Know something is wrong with a Django REST API and its PostgreSQL database before a user says so, on a small cluster.',
+// f:[['App','Django REST API and PostgreSQL'],['Prometheus','Scrapes metrics every 15 seconds'],['Loki','Stores logs, shipped by Promtail'],['Alertmanager','Sends incident and recovery emails to Gmail'],['Grafana','12-panel dashboard, kept as code']],
+// d:['Prometheus Operator and the logging stack deployed as 3 Helm releases','Dashboard as code, so it can be versioned and recreated','5 alert rules: app down, 5xx, p95 latency, pod restarts, PostgreSQL'],x:[],r:'Fault injection at a 91% error rate triggered the alerts; incident and recovery emails were verified.',u:'https://github.com/seela-2001/monitoring-app'},
+// {t:'Self-healing observability stack',s:'Monitoring and automated recovery on a Kind cluster',g:'Prometheus,Alertmanager,Grafana,Kind',
+// p:'Detect failures early, and recover from them automatically.',
+// f:[['Kind','Local cluster on Ubuntu'],['Prometheus','Collects metrics'],['Alertmanager','Routes alerts'],['Grafana','Dashboards']],
+// d:['Built step by step on a local cluster'],x:[],r:'Completed.'}];
+{
+  t: 'Observability & Monitoring Stack',
+  s: 'Metrics, logs and alerting on a 4 GB, 2-vCPU cluster',
+  g: 'Prometheus,Grafana,Loki,Promtail,Alertmanager',
+  p: 'Monitor a Django REST API and its PostgreSQL database, detect issues through metrics and logs, and receive alerts before users report problems.',
+  f: [
+    ['App', 'Django REST API and PostgreSQL'],
+    ['Prometheus', 'Scrapes metrics every 15 seconds'],
+    ['Loki', 'Stores logs, shipped by Promtail'],
+    ['Alertmanager', 'Sends incident and recovery emails to Gmail'],
+    ['Grafana', '12-panel dashboard, kept as code']
+  ],
+  d: [
+    'Prometheus Operator and the logging stack deployed as 3 Helm releases',
+    'Dashboard as code, so it can be versioned and recreated',
+    '5 alert rules: app down, 5xx, p95 latency, pod restarts, PostgreSQL'
+  ],
+  x: [],
+  r: 'Fault injection at a 91% error rate triggered the alerts; incident and recovery emails were verified.',
+  u: 'https://github.com/seela-2001/monitoring-app'
+}];
 const $=s=>document.querySelector(s),li=a=>'<ul>'+a.map(i=>`<li>${i}</li>`).join('')+'</ul>';
 $('#cases').innerHTML=P.map(p=>`<article class="case rv"><h3>${p.t}</h3><p>${p.s}</p><p class="tags">${p.g.split(',').map(x=>`<span>${x}</span>`).join('')}</p><h4>The challenge</h4><p>${p.p}</p><h4>Architecture</h4>
 <div class="flow">${p.f.map(n=>`<button aria-pressed="false" data-n="${n[1]}">${n[0]}</button>`).join('<i></i>')}</div><p class="note">${p.f[0][0]}: ${p.f[0][1]}</p>
