@@ -74,7 +74,36 @@ h2{rotate:-1.5deg}
 .photo::before{content:"";position:absolute;top:-12px;left:38%;width:100px;height:26px;background:#d9a62e;opacity:.6;rotate:-5deg}
 .photo:hover{rotate:0deg;translate:0 -6px}.photo img{display:block;width:100%;height:auto;border-radius:16px}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.who{order:-1;padding-inline:6px}}
-</style></head><body>
+body{isolation:auto}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--deco,.55);
+background-repeat:no-repeat;
+background-image:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23172B4D' stroke-width='2.5'%3E%3Ccircle cx='200' cy='200' r='80'/%3E%3Ccircle cx='200' cy='200' r='94'/%3E%3Ccircle cx='200' cy='200' r='108'/%3E%3Ccircle cx='200' cy='200' r='122'/%3E%3Ccircle cx='200' cy='200' r='136'/%3E%3Ccircle cx='200' cy='200' r='150'/%3E%3Ccircle cx='200' cy='200' r='164'/%3E%3Ccircle cx='200' cy='200' r='178'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180' fill='none' stroke='%23172B4D' stroke-width='2'%3E%3Cpath d='M10 180V150a140 140 0 01280 0v30M24 180v-30a126 126 0 01252 0v30M38 180v-30a112 112 0 01224 0v30M52 180v-30a98 98 0 01196 0v30M66 180v-30a84 84 0 01168 0v30M80 180v-30a70 70 0 01140 0v30'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23172B4D' stroke-width='1.5'%3E%3Ccircle cx='160' cy='20' r='11'/%3E%3Ccircle cx='100' cy='55' r='11'/%3E%3Ccircle cx='180' cy='80' r='11'/%3E%3Ccircle cx='50' cy='100' r='11'/%3E%3Ccircle cx='125' cy='120' r='11'/%3E%3Ccircle cx='75' cy='175' r='11'/%3E%3C/svg%3E"),
+/* radial-gradient(circle,#172B4D1f 2px,transparent 3px), */
+linear-gradient(transparent,transparent),
+radial-gradient(circle closest-side,#8ea2b8 98%,transparent),
+radial-gradient(circle closest-side,#f2b52a 98%,transparent),
+radial-gradient(circle closest-side,transparent 92%,#f2b52a 93% 98%,transparent);
+background-size:420px 420px,280px 168px,200px 200px,22px 22px,260px 260px,130px 130px,110px 110px;
+background-repeat:no-repeat,no-repeat,no-repeat,round,no-repeat,no-repeat,no-repeat;
+background-position:right -210px top 55%,left 20px bottom,left 4% top 38%,right 40px bottom 40px,left 12% top -130px,right -30px bottom 12%,left -20px top 14%}
+body::after{content:"";position:fixed;right:28px;top:90px;width:44px;height:132px;z-index:-1;opacity:.6;background:radial-gradient(circle,#172B4D 3px,transparent 4px) 0 0/22px 22px}
+@media(max-width:700px){:root{--deco:.25}body::after{display:none}}
+body::before{animation:drift 6s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:
+right -210px top 55%,
+left 20px bottom,
+left 4% top calc(38% + 18px),
+right 40px bottom 40px,
+left 12% top -108px,
+right -30px bottom calc(12% + 24px),
+left -20px top calc(14% - 20px)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+</style>
+</head>
+<body>
 <header><div class="bar"><a href="#top">Sohila Mustafa</a><button id="menu" aria-expanded="false">Menu</button>
 <nav><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav></div></header>
 <div id="bar"></div><main id="top">
